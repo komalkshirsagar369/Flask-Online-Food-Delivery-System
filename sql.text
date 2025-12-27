@@ -1,0 +1,23 @@
+create table MenuCategory(cid int primary key auto_increment,cname varchar(30));
+
+create table menuItem (item_id int primary key auto_increment,item_name varchar(50),description varchar(40),price float,image_url varchar(100),cid int);
+
+alter table menuItem add foreign key(cid) references menucategory(cid);
+
+select m.item_id,m.item_name,m.description,m.price,m.image_url,cat.cid,cat.cname from menuitem m inner join menucategory cat on m.cid=cat.cid;
+
+create view cat_item_vw as(
+select m.itemid,m.item_name,m.description,m.price,m.image_url,cat.cid,cat.cname from menuitem m inner join menucategory cat on m.cid=cat.cid);
+
+create table mycart(id int primary key auto_increment,itemid int,username varchar(30),qty int);
+      
+ select i.itemid,i.item_name,i.description,i.price,i.image_url,m.qty,m.username,i.price*m.qty "subtotal"
+ from menuitem i inner join mycart m on i.itemid=m.itemid;
+
+ create view cart_vw as(select i.itemid,i.item_name,i.description,i.price,i.image_url,m.qty,m.username,i.price*m.qty "subtotal"
+ from menuitem i inner join mycart m on i.itemid=m.itemid;)
+
+ create table payment(cardno varchar(20),cvv varchar(10),expiry varchar(20),amount float);
+
+select count(subtotal),sum(subtotal) from cart_vw;
+ create table orders(oid int primary key,username varchar(30),odate date,status varchar(30));
